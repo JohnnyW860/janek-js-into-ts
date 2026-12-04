@@ -1,0 +1,247 @@
+
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ucieczka z serwerowni</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px;
+      background: #101827;
+      color: #e5e7eb;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #60a5fa;
+    }
+
+    h2 {
+      color: #93c5fd;
+      font-size: 20px;
+    }
+
+    .panel {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 18px 0;
+    }
+
+    button {
+      padding: 12px 18px;
+      margin: 5px;
+      border: none;
+      border-radius: 7px;
+      background: #2563eb;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover:not(:disabled) {
+      background: #3b82f6;
+      transform: translateY(-2px);
+    }
+
+    button:disabled {
+      background: #475569;
+      color: #94a3b8;
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    .start {
+      background: #16a34a;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .start:hover:not(:disabled) {
+      background: #22c55e;
+    }
+
+    .pokoj {
+      padding: 10px;
+      margin: 7px 0;
+      background: #334155;
+      border-radius: 6px;
+    }
+
+    .pokoj.aktywny {
+      background: #1d4ed8;
+      font-weight: bold;
+    }
+
+    #opis {
+      padding: 15px;
+      background: #334155;
+      border-radius: 8px;
+      line-height: 1.6;
+    }
+
+    #status {
+      line-height: 1.9;
+    }
+
+    #komunikaty {
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    #komunikaty p {
+      padding: 10px;
+      margin: 7px 0;
+      background: #334155;
+      border-left: 4px solid #3b82f6;
+      border-radius: 4px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 12px;
+      border-radius: 7px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: white;
+      resize: vertical;
+    }
+
+    .przyciski {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+
+      button {
+        width: 100%;
+        margin: 4px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <h1>Ucieczka z serwerowni</h1>
+
+    <p>
+      Twoim zadaniem jest uciec z serwerowni.
+      Masz tylko 10 jednostek energii!
+    </p>
+
+    <section class="panel">
+      <h2>Rozpoczęcie gry</h2>
+
+      <button id="start" class="start">
+        Rozpocznij grę
+      </button>
+
+      <button id="reset">
+        Zresetuj grę
+      </button>
+    </section>
+
+    <section class="panel">
+      <h2>Status gracza</h2>
+      <div id="status"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Mapa pomieszczeń</h2>
+      <div id="mapa"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Aktualne pomieszczenie</h2>
+      <p id="opis">Nie rozpoczęto gry.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Dostępne akcje</h2>
+
+      <div id="akcje" class="przyciski">
+
+        <button data-komenda="lewo">
+          ← Idź w lewo
+        </button>
+
+        <button data-komenda="prawo">
+          Idź w prawo →
+        </button>
+
+        <button data-komenda="karta">
+          Zabierz kartę
+        </button>
+
+        <button data-komenda="bezpiecznik">
+          Zabierz bezpiecznik
+        </button>
+
+        <button data-komenda="napraw">
+          Napraw zasilanie
+        </button>
+
+        <button data-komenda="wyjdz">
+          Otwórz wyjście
+        </button>
+
+        <button data-komenda="kaszubuj">
+          Porozmawiaj z Filipem
+        </button>
+
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Historia wydarzeń</h2>
+      <div id="komunikaty"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Zapis i wczytywanie gry</h2>
+
+      <textarea
+        id="zapis"
+        placeholder="Tutaj pojawi się zapis JSON. Możesz również wkleić tutaj wcześniejszy zapis."
+      ></textarea>
+
+      <div class="przyciski">
+        <button id="eksportuj">
+          Eksportuj zapis
+        </button>
+
+        <button id="importuj">
+          Wczytaj zapis
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="/src/app.ts"></script>
+</body>
+</html>
