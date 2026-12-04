@@ -7,14 +7,15 @@ import {
   znajdzPokoj,
   czyStan,
   type StanGry,
-  type Komenda
+  type Komenda,
+  JSONImport
 } from "./engine";
 
 // Stan aplikacji
 let stan: StanGry | null = null;
 
 // Elementy interfejsu
-const $ = <T extends HTMLElement>(id: string): T => {
+const byId = <T extends HTMLElement>(id: string): T => {
   const element = document.getElementById(id);
 
   if (!element) {
@@ -24,18 +25,18 @@ const $ = <T extends HTMLElement>(id: string): T => {
   return element as T;
 };
 
-const komunikaty = $("komunikaty");
-const statusElement = $("status");
-const mapaElement = $("mapa");
-const opisElement = $("opis");
-const przyciskiElement = $("akcje");
+const komunikaty = byId("komunikaty");
+const statusElement = byId("status");
+const mapaElement = byId("mapa");
+const opisElement = byId("opis");
+const przyciskiElement = byId("akcje");
 
-const startButton = $("start") as HTMLButtonElement;
-const resetButton = $("reset") as HTMLButtonElement;
-const exportButton = $("eksportuj") as HTMLButtonElement;
-const importButton = $("importuj") as HTMLButtonElement;
+const startButton = byId("start");
+const resetButton = byId("reset") ;
+const exportButton = byId("eksportuj") ;
+const importButton = byId("importuj") ;
 
-const zapisElement = $("zapis") as HTMLTextAreaElement;
+const zapisElement: HTMLInputElement = byId("zapis");
 
 // Dodawanie komunikatów do historii
 function dodajKomunikat(tekst: string): void {
@@ -191,7 +192,7 @@ function aktualizujPrzyciski(): void {
       }
     }
 
-    (button as HTMLButtonElement).disabled = !dostepna;
+    button.disabled = !dostepna;
   });
 }
 
@@ -263,7 +264,7 @@ function importuj(): void {
     return;
   }
 
-  let pakiet: any;
+  let pakiet: JSONImport|null;
 
   try {
     pakiet = JSON.parse(tekst);

@@ -19,7 +19,10 @@ export interface StanGry {
   wygrana: boolean;
   kaszubowanie: boolean;
 }
-
+export interface JSONImport{
+  wersja: number;
+  stan: StanGry;
+}
 export interface Wynik {
   stan: StanGry;
   komunikat: string;
@@ -232,7 +235,7 @@ export function przejscie(
   }
 }
 
-export function czyStan(wartosc: unknown): wartosc is StanGry {
+export function czyStan(wartosc: unknown): boolean {
   if (
     wartosc === null ||
     typeof wartosc !== "object" ||
@@ -251,9 +254,9 @@ export function czyStan(wartosc: unknown): wartosc is StanGry {
   }
 
   if (
-    !Number.isInteger(s.energia) ||
-    (s.energia as number) < 0 ||
-    (s.energia as number) > MAKS_ENERGIA
+    typeof s.energia!=="number" ||
+    s.energia < 0 ||
+  s.energia > MAKS_ENERGIA
   ) {
     return false;
   }
